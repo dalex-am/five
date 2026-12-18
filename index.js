@@ -2240,7 +2240,6 @@ const randomInteger = (max = 3) => {
 
 const getFlagButton = () => document.getElementById("flag");
 const getBurgerButton = () => document.getElementById("burger-icon");
-const getLogo = () => document.getElementById("logo");
 const getCloseButton = () => document.getElementById("close-icon");
 const getInfoBlock = () => document.getElementById("info");
 const getWordBlock = () => document.getElementById("it-was-word");
@@ -2280,11 +2279,11 @@ const isSemiCorrect = (input, maybeChar) => {
   const correctPositionsInInput = input
     .split("")
     .filter(
-      (char, index) => char === maybeChar && char === CORRECT_WORD[index]
+      (char, index) => char === maybeChar && char === CORRECT_WORD[index],
     ).length;
 
   const allCorrectPositions = CORRECT_WORD.split("").filter(
-    (char) => char === maybeChar
+    (char) => char === maybeChar,
   ).length;
 
   return correctPositionsInInput < allCorrectPositions;
@@ -2297,20 +2296,16 @@ const changeCharsBackground = (input, activeInputWord) => {
     const letter = getLetter(maybeChar);
 
     if (CORRECT_WORD[i] === maybeChar) {
-      getCharInWord(
-        activeInputWord,
-        indexInHTML
-      ).className = `char char-${indexInHTML} correct-char`;
+      getCharInWord(activeInputWord, indexInHTML).className =
+        `char char-${indexInHTML} correct-char`;
 
       letter.className = "letter correct-letter";
     } else if (isSemiCorrect(input, maybeChar)) {
-      getCharInWord(
-        activeInputWord,
-        indexInHTML
-      ).className = `char char-${indexInHTML} semi-correct-char`;
+      getCharInWord(activeInputWord, indexInHTML).className =
+        `char char-${indexInHTML} semi-correct-char`;
 
       const letterClassName = document.getElementById(
-        `Key${maybeChar.toUpperCase().charCodeAt(0)}`
+        `Key${maybeChar.toUpperCase().charCodeAt(0)}`,
       ).className;
 
       if (letterClassName === "letter") {
@@ -2326,10 +2321,8 @@ const changeCharsBackground = (input, activeInputWord) => {
 
 const setErrorInput = (activeInputWord) => {
   for (let i = 1; i < 6; i++) {
-    getCharInWord(
-      activeInputWord,
-      i
-    ).className = `char char-${i} incorrect-char`;
+    getCharInWord(activeInputWord, i).className =
+      `char char-${i} incorrect-char`;
   }
 };
 
@@ -2350,7 +2343,6 @@ const clearWord = (activeInputWord) => {
 const hideInfo = () => {
   getInfoBlock().classList.add("hidden");
   getBurgerButton().classList.remove("hidden");
-  getLogo().classList.remove("hidden");
   getCloseButton().classList.add("hidden");
 };
 
@@ -2369,7 +2361,7 @@ const setResult = (win) => {
 
   resultBlock.classList.remove("hidden");
   const random = randomInteger(
-    Object.keys(win ? winObj : loseObj).keys().length
+    Object.keys(win ? winObj : loseObj).keys().length,
   );
 
   if (!isRofl) {
@@ -2413,15 +2405,13 @@ const checkWord = () => {
     return;
   }
 
-  getWordByIndex(
-    activeInputWord
-  ).className = `word word-${activeInputWord} word-filled`;
+  getWordByIndex(activeInputWord).className =
+    `word word-${activeInputWord} word-filled`;
   activeInputWord++;
   activeInputChar = 0;
   if (activeInputWord <= 6) {
-    getWordByIndex(
-      activeInputWord
-    ).className = `word word-${activeInputWord} word-active`;
+    getWordByIndex(activeInputWord).className =
+      `word word-${activeInputWord} word-active`;
   }
 
   if (activeInputWord > 6 && !isWinOrGiveUp) {
@@ -2472,7 +2462,6 @@ const handleTouch = (key, code) => {
 const burgerIconClick = () => {
   getInfoBlock().classList.remove("hidden");
   getBurgerButton().classList.add("hidden");
-  getLogo().classList.add("hidden");
   getFlagButton().classList.add("hidden");
   getCloseButton().classList.remove("hidden");
 };
@@ -2481,7 +2470,6 @@ const closeIconClick = () => {
   getInfoBlock().classList.add("hidden");
   getBurgerButton().classList.remove("hidden");
   getFlagButton().classList.remove("hidden");
-  getLogo().classList.remove("hidden");
   getCloseButton().classList.add("hidden");
 };
 

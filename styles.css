@@ -1,10 +1,9 @@
 :root {
-  --bg-body-color: #FFFFFF;
+  --bg-body-color: #ffffff;
   --bg-color: #eeeeee;
   --bg-char: rgba(255, 255, 255, 0.5);
   --bg-char-active: #ffffff;
 
-  /* Нижние границы и цвета */
   --char-active-color: #181818;
   --char-active-border: #7a85e4;
   --char-correct-color: #2c892a;
@@ -21,10 +20,10 @@
   --letter-semi-correct-bg: #fffef3;
   --letter-missed-color: #181818;
   --letter-missed-bg: #eeeeee;
-  --bg-letter: #FFFFFF;
+  --bg-letter: #ffffff;
 
-  --info-bg: #FFFFFF;
-  --info-border: #CFCFCF;
+  --info-bg: #ffffff;
+  --info-border: #cfcfcf;
 
   --border-char-color: 1.5px solid var(--bg-char-active) !important;
   --border-char-default: 1.5px solid #cfcfcf;
@@ -32,52 +31,56 @@
   --text-color: #181818;
   --link-color: #7a85e4;
   --label-bg: rgba(120, 120, 128, 0.16);
+
+  --bottom-panel-height: clamp(96px, 16dvh, 200px);
 }
 
 .light {
   color-scheme: light;
 }
-
 .dark {
   color-scheme: dark;
 }
 
-
-/* Dark mode */
 .dark {
-  --bg-body-color: #19191F;
-  --bg-color: #1F1F21;
+  --bg-body-color: #19191f;
+  --bg-color: #1f1f21;
   --bg-char: rgba(25, 25, 31, 0.5);
-  --bg-char-active: #19191F;
+  --bg-char-active: #19191f;
 
-  /* Нижние границы и цвета */
-  --char-active-color: #FFFFFF;
-  --char-active-border: #545DAE;
+  --char-active-color: #ffffff;
+  --char-active-border: #545dae;
   --char-correct-color: #347346;
   --char-correct-border: rgba(44, 137, 42, 0.5);
-  --char-semi-correct-color: #B38327;
+  --char-semi-correct-color: #b38327;
   --char-semi-correct-border: rgba(227, 167, 52, 0.5);
   --char-missed: #c3c3c3;
-  --char-incorrect-color: #A73535;
+  --char-incorrect-color: #a73535;
   --char-incorrect-border: rgba(231, 84, 84, 0.5);
 
-  --letter-correct-color: #347346;
-  --letter-correct-bg: #242B24;
-  --letter-semi-correct-color: #B38327;
-  --letter-semi-correct-bg: #29281D;
+  --letter-correct-color: #26df5b;
+  --letter-correct-bg: #242b24;
+  --letter-semi-correct-color: #dda740;
+  --letter-semi-correct-bg: #29281d;
   --letter-missed-color: #757575;
-  --letter-missed-bg: #1F1F21;
-  --bg-letter: #19191F;
+  --letter-missed-bg: #1f1f21;
+  --bg-letter: #19191f;
 
-  --info-bg: #19191F;
+  --info-bg: #19191f;
   --info-border: #313131;
 
   --border-char-color: 1.5px solid var(--bg-char-active) !important;
   --border-char-default: 1.5px solid #313131;
 
-  --text-color: #FFFFFF;
-  --link-color: #545DAE;
+  --text-color: #ffffff;
+  --link-color: #545dae;
   --label-bg: rgba(120, 120, 128, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -85,29 +88,46 @@ body {
   padding: 0;
   background: var(--bg-color);
   height: 100vh;
-  font-family: 'Montserrat', sans-serif;
+  height: 100dvh;
+  font-family: "Montserrat", sans-serif;
   font-size: 68px;
   user-select: none;
 }
 
-@keyframes shake {
+@media screen and (orientation: landscape) and (max-height: 500px) and (pointer: coarse) and (hover: none) {
+  body::before {
+    content: "Поверните устройство вертикально";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-body-color);
+    color: var(--text-color);
+    font-size: 20px;
+    text-align: center;
+    padding: 24px;
+  }
+  .content-wrapper {
+    display: none;
+  }
+}
 
+@keyframes shake {
   10%,
   90% {
     transform: translateX(-0.5px);
   }
-
   20%,
   80% {
     transform: translateX(1px);
   }
-
   30%,
   50%,
   70% {
     transform: translateX(-2px);
   }
-
   40%,
   60% {
     transform: translateX(2px);
@@ -126,6 +146,7 @@ p {
 
 .char {
   transition: color 300ms;
+  font-weight: 500;
 }
 
 .correct-char {
@@ -173,10 +194,6 @@ p {
   background-color: var(--letter-missed-bg) !important;
 }
 
-.char {
-  font-weight: 500;
-}
-
 .letter {
   font-weight: 400;
   background-color: var(--bg-letter);
@@ -209,8 +226,10 @@ p {
   color: var(--text-color);
 }
 
-
 .hidden {
+  display: none !important;
+}
+.hidden-icon {
   display: none !important;
 }
 
@@ -229,7 +248,7 @@ p {
 
 #start-again {
   border-radius: 4px;
-  background-color: #7a85E4;
+  background-color: #7a85e4;
   color: #fff;
   display: flex;
   justify-content: center;
@@ -241,16 +260,12 @@ p {
   cursor: pointer;
 }
 
-.hidden-icon {
-  display: none;
-}
-
 .info {
   padding: 18px 18px 254px;
   box-shadow: 4px 4px 8px 0px rgba(34, 60, 80, 0.2);
   font-size: 20px;
   line-height: 24px;
-  z-index: 1;
+  z-index: 1000;
   transition: 300ms;
   position: absolute;
   top: 12px;
@@ -273,7 +288,6 @@ p {
 #backspace {
   width: 42px;
 }
-
 #backspace img {
   width: 50%;
 }
@@ -290,7 +304,7 @@ p {
   flex-grow: 1;
 }
 
-input[type=checkbox] {
+input[type="checkbox"] {
   height: 0;
   width: 0;
   visibility: hidden;
@@ -308,7 +322,7 @@ label {
 }
 
 label:after {
-  content: '';
+  content: "";
   position: absolute;
   top: 2px;
   left: 2px;
@@ -319,11 +333,11 @@ label:after {
   transition: 0.3s;
 }
 
-input:checked+label {
+input:checked + label {
   background: var(--link-color);
 }
 
-input:checked+label:after {
+input:checked + label:after {
   left: calc(100% - 2px);
   transform: translateX(-100%);
 }
@@ -355,6 +369,7 @@ label:active:after {
   color: var(--link-color);
 }
 
+/* ============ LANDSCAPE ============ */
 @media screen and (orientation: landscape) {
   .content-wrapper {
     display: flex;
@@ -419,7 +434,7 @@ label:active:after {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0px 2px 1px 0.2px rgba(0, 0, 0, .2);
+    box-shadow: 0px 2px 1px 0.2px rgba(0, 0, 0, 0.2);
     border-radius: 4px;
     width: 28px;
     height: 36px;
@@ -434,6 +449,7 @@ label:active:after {
     top: 14px;
     left: -50px;
     cursor: pointer;
+    z-index: 110;
   }
 
   .flag-icon {
@@ -443,6 +459,7 @@ label:active:after {
     top: 60px;
     left: -50px;
     cursor: pointer;
+    z-index: 110;
   }
 
   .icons-bg {
@@ -455,103 +472,135 @@ label:active:after {
     top: 22px;
     height: 22px;
     width: 81px;
+    z-index: 110;
   }
 
   .logo svg {
     position: absolute;
     color: var(--text-color);
   }
+
+  /* Исправление ширины info в landscape: с border-box 364px стало уже,
+     возвращаем фактическую ширину 400px (как 364 + 36 padding в старом файле) */
+  .info {
+    width: 400px;
+    left: 12px;
+    top: 12px;
+  }
 }
 
+/* ============ PORTRAIT ============ */
 @media screen and (orientation: portrait) {
   body {
     display: flex;
     align-items: center;
-    overflow-y: hidden;
+    justify-content: center;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
   }
 
   .content-wrapper {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
+    height: 100vh;
+    height: 100dvh;
     align-items: center;
-    justify-content: space-between;
-    padding: 0;
+    justify-content: center;
+    padding: clamp(52px, 8dvh, 72px) clamp(8px, 2vw, 16px)
+      clamp(8px, 1.5dvh, 16px);
+    box-sizing: border-box;
+    gap: clamp(8px, 1.6dvh, 18px);
   }
 
+  /* --- Шапка --- */
   .burger-icon,
   .close-icon {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    left: -28px;
-    top: -68px;
+    position: fixed;
+    top: clamp(10px, 1.6dvh, 16px);
+    left: clamp(12px, 3.5vw, 20px);
+    width: clamp(24px, 3.2dvh, 30px);
+    height: clamp(24px, 3.2dvh, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    cursor: pointer;
+  }
+
+  .close-icon {
+    z-index: 1100;
   }
 
   .flag-icon {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    right: -28px;
-    top: -68px;
+    position: fixed;
+    top: clamp(10px, 1.6dvh, 16px);
+    right: clamp(12px, 3.5vw, 20px);
+    width: clamp(24px, 3.2dvh, 30px);
+    height: clamp(24px, 3.2dvh, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    cursor: pointer;
+  }
+
+  .logo {
+    position: fixed;
+    top: clamp(10px, 1.6dvh, 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    height: clamp(24px, 3.2dvh, 30px);
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 3dvh, 28px);
+    line-height: 1;
+    z-index: 15;
+  }
+
+  .logo svg {
+    color: var(--text-color);
+    width: auto;
+    height: 100%;
+    position: static;
   }
 
   .burger-icon svg,
   .flag-icon img,
   .close-icon svg {
-    position: absolute;
-    width: 28px;
-    height: 28px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    position: static;
   }
 
-  .logo {
-    position: absolute;
-    height: 37px;
-    width: 85px;
-    top: -72px;
-    font-size: 32px;
-    line-height: 37px;
-  }
-
-  .logo svg {
-    color: var(--text-color);
-  }
-
-  .info {
-    font-size: 14px;
-    top: -32px;
-    border-top: 1px solid var(--info-border);
-    left: 0;
-    z-index: 1;
-    margin: 0;
-    transition: 300ms;
-    padding: 64px 32px;
-    height: 100vh;
-    width: calc(100vw - 64px);
-  }
-
-  .result {
-    margin-top: 0;
-  }
-
-  #it-was-word {
-    font-size: 16px;
-  }
-
-  #again {
-    display: flex;
-    margin-left: 12px;
-    text-decoration: underline;
-  }
-
-  /* ------------- ПОЛЕ ВВОДА ------------- */
-
+  /* --- Поле ввода --- */
   .words-wrapper {
     position: relative;
     width: 100%;
+    flex: 0 1 auto;
+    min-height: 0;
     display: flex;
     align-items: center;
     flex-direction: column;
+    justify-content: center;
+    /* убрали z-index, чтобы не создавать stacking context и info мог перекрыть всё */
+    z-index: auto;
+  }
+
+  .words-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: clamp(206px, 62.6vw, 622px);
+    height: auto;
+    min-height: 0;
   }
 
   .word {
@@ -559,8 +608,8 @@ label:active:after {
     flex-wrap: nowrap;
     height: auto;
     justify-content: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: clamp(4px, 1.2vw, 8px);
+    margin-bottom: clamp(4px, 0.9dvh, 10px);
   }
 
   .word:last-of-type {
@@ -574,6 +623,9 @@ label:active:after {
     align-items: center;
     border-radius: 4px;
     border: var(--border-char-default);
+    width: clamp(35px, 11.6vw, 115px);
+    height: clamp(38px, min(13.7vw, 7.2dvh), 136px);
+    font-size: clamp(20px, min(4.6vw, 2.5dvh), 46px);
   }
 
   .word-active .char {
@@ -592,11 +644,17 @@ label:active:after {
     animation: shake 0.7s cubic-bezier(0.98, -0.85, 0.47, 1.65) both;
   }
 
-  /* ------------- ПОЛЕ ВВОДА ------------- */
-
-  /* ------------- КЛАВИАТУРА ------------- */
+  /* --- Клавиатура --- */
   .keyboard {
     position: relative;
+    flex: 0 0 auto;
+    height: var(--bottom-panel-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: clamp(14px, 2.2dvh, 24px);
+    margin: 0;
+    z-index: 1;
   }
 
   .letter-row {
@@ -604,8 +662,8 @@ label:active:after {
     flex-wrap: nowrap;
     height: auto;
     justify-content: center;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: clamp(2px, 0.6vw, 4px);
+    margin-bottom: clamp(2px, 0.7dvh, 6px);
   }
 
   .letter-row:last-of-type {
@@ -616,25 +674,79 @@ label:active:after {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0px 2px 1px 0.2px rgba(0, 0, 0, .2);
+    box-shadow: 0px 2px 1px 0.2px rgba(0, 0, 0, 0.2);
     border-radius: 4px;
+    width: clamp(20px, 7.5vw, 75px);
+    height: clamp(30px, min(9vw, 5dvh), 90px);
+    font-size: clamp(12px, min(4vw, 2dvh), 40px);
   }
 
   #backspace {
-    width: 42px;
+    width: clamp(28px, 11.6vw, 116px);
+  }
+  #backspace img {
+    width: 50%;
+    height: auto;
   }
 
+  /* --- Подложка под шапку --- */
   .icons-bg {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: clamp(44px, 7dvh, 60px);
     background: var(--bg-body-color);
-    width: 100%;
-    height: 100vh;
-    top: calc(-32px - 100vh);
+    z-index: 10;
+    pointer-events: none;
   }
 
-  /* ------------- КЛАВИАТУРА ------------- */
+  /* --- Правила игры: перекрывают весь экран, выше клавиатуры и результата --- */
+  .info {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: clamp(56px, 10dvh, 80px) clamp(16px, 5vw, 32px);
+    border-top: 1px solid var(--info-border);
+    font-size: clamp(14px, 2.4dvh, 20px);
+    line-height: 1.4;
+    z-index: 1000;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background-color: var(--info-bg);
+  }
 
-  /* ------------- РЕЗУЛЬТАТЫ ------------- */
+  /* --- Финальный диалог --- */
+  .result {
+    flex: 0 0 auto;
+    position: static;
+    transform: none;
+    z-index: 1;
+    margin: 0;
+    height: var(--bottom-panel-height);
+    width: clamp(206px, 62.6vw, 622px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: transparent;
+    box-sizing: border-box;
+  }
+
+  .result-icon {
+    margin-bottom: clamp(2px, 0.6dvh, 6px);
+    font-size: clamp(36px, 6.5dvh, 72px);
+    line-height: 1;
+  }
+
+  #it-was-word {
+    font-size: clamp(13px, 2dvh, 16px);
+    margin: 0;
+  }
 
   #start-again {
     border-radius: 4px;
@@ -643,417 +755,56 @@ label:active:after {
     display: flex;
     justify-content: center;
     align-items: center;
+    height: clamp(24px, 3.5dvh, 40px);
+    font-size: clamp(14px, 2dvh, 20px);
+    width: clamp(144px, 21.5vw, 214px);
+    margin-top: clamp(6px, 1dvh, 14px);
   }
 
-  .result-icon {
-    margin-bottom: 8px;
+  #again {
+    display: flex;
+    margin-left: 12px;
+    text-decoration: underline;
+  }
+}
+
+/* ============ ОЧЕНЬ УЗКИЕ ЭКРАНЫ (< 358px) ============ */
+@media screen and (orientation: portrait) and (max-width: 358px) {
+  .word {
+    gap: 4px;
+    margin-bottom: 6px;
   }
 
-  /* ------------- РЕЗУЛЬТАТЫ ------------- */
-
-  @media only screen and (max-width: 358px) {
-    .word {
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .letter-row {
-      gap: 2px
-    }
-
-    .word .char {
-      width: 35px;
-      height: 41px;
-      font-size: 22px;
-    }
-
-    .letter {
-      width: 20px;
-      height: 34px;
-      font-size: 14px;
-    }
-
-    #backspace {
-      width: 28px;
-    }
-
-    .info {
-      font-size: 10px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 206px;
-    }
-
-    .logo {
-      left: calc((206px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 16px;
-      height: 118px;
-    }
-
-    .result-icon {
-      font-size: 50px;
-      line-height: 50px;
-    }
-
-    #it-was-word {
-      font-size: 14px;
-    }
-
-    #start-again {
-      height: 24px;
-      font-size: 14px;
-      width: 144px;
-      margin-top: 10px;
-    }
+  .letter-row {
+    gap: 2px;
   }
 
-  @media only screen and (min-width: 358px) and (max-width: 389px) {
-    .word {
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .word .char {
-      width: 37px;
-      height: 41px;
-      font-size: 18px;
-    }
-
-    .letter {
-      width: 25px;
-      height: 37px;
-      font-size: 18px;
-    }
-
-    #backspace {
-      width: 42px;
-    }
-
-    #backspace img {
-      height: 46%;
-    }
-
-    .info {
-      font-size: 13px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 228px;
-    }
-
-    .logo {
-      left: calc((228px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 24px;
-      height: 127px;
-    }
-
-    .result-icon {
-      font-size: 54px;
-      line-height: 54px;
-    }
-
-    #it-was-word {
-      font-size: 14px;
-    }
-
-    #start-again {
-      height: 26px;
-      font-size: 14px;
-      width: 144px;
-      margin-top: 12px;
-    }
+  .word .char {
+    width: 35px;
+    height: 38px;
+    font-size: 20px;
   }
 
-  @media only screen and (min-width: 389px) and (max-width: 469px) {
-    .word .char {
-      width: 45px;
-      height: 53px;
-      font-size: 24px;
-    }
-
-    .letter {
-      width: 28px;
-      height: 42px;
-      font-size: 18px;
-    }
-
-    #backspace {
-      width: 54px;
-    }
-
-    #backspace img {
-      height: 46%;
-    }
-
-    .info {
-      font-size: 16px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 272px;
-    }
-
-    .logo {
-      left: calc((272px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 32px;
-      height: 142px;
-    }
-
-    .result-icon {
-      font-size: 72px;
-      line-height: 72px;
-    }
-
-    #it-was-word {
-      font-size: 16px;
-      line-height: 20px;
-    }
-
-    #start-again {
-      height: 36px;
-      font-size: 14px;
-      width: 144px;
-      margin-top: 12px;
-    }
+  .letter {
+    width: 20px;
+    height: 32px;
+    font-size: 13px;
   }
 
-  @media only screen and (min-width: 470px) and (max-width: 578px) {
-    .word .char {
-      width: 51px;
-      height: 57px;
-      font-size: 24px;
-    }
-
-    .letter {
-      width: 32px;
-      height: 48px;
-      font-size: 24px;
-    }
-
-    #backspace {
-      width: 54px;
-    }
-
-    #backspace img {
-      height: 46%;
-    }
-
-    .info {
-      font-size: 16px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 300px;
-    }
-
-    .logo {
-      left: calc((300px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 32px;
-      height: 160px;
-    }
-
-    .result-icon {
-      font-size: 68px;
-      line-height: 68px;
-    }
-
-    #it-was-word {
-      font-size: 16px;
-    }
-
-    #start-again {
-      height: 38px;
-      font-size: 14px;
-      width: 144px;
-      margin-top: 12px;
-    }
+  #backspace {
+    width: 28px;
+  }
+  .info {
+    font-size: 14px;
+  }
+  .words-container {
+    width: 206px;
   }
 
-  @media only screen and (min-width: 579px) and (max-width: 768px) {
-    .word .char {
-      width: 63px;
-      height: 72px;
-      font-size: 36px;
-    }
-
-    .letter {
-      width: 40px;
-      height: 57px;
-      font-size: 28px;
-    }
-
-    #backspace {
-      width: 54px;
-    }
-
-    #backspace img {
-      height: 46%;
-    }
-
-    .info {
-      font-size: 16px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 340px;
-    }
-
-    .logo {
-      left: calc((340px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 32px;
-      height: 188px;
-    }
-
-    .result-icon {
-      font-size: 80px;
-      line-height: 80px;
-    }
-
-    #it-was-word {
-      font-size: 20px;
-    }
-
-    #start-again {
-      height: 40px;
-      font-size: 18px;
-      width: 176px;
-      margin-top: 15px;
-    }
-  }
-
-  @media only screen and (min-width: 769px) and (max-width: 992px) {
-    .word .char {
-      width: 72px;
-      height: 76px;
-      font-size: 38px;
-    }
-
-    .letter {
-      width: 57px;
-      height: 73px;
-      font-size: 34px;
-    }
-
-    #backspace {
-      width: 85px;
-    }
-
-    .info {
-      font-size: 18px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 407px;
-    }
-
-    .logo {
-      left: calc((407px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 32px;
-      height: 236px;
-    }
-
-    .result-icon {
-      font-size: 104px;
-      line-height: 104px;
-    }
-
-    #it-was-word {
-      font-size: 24px;
-    }
-
-    #start-again {
-      height: 48px;
-      font-size: 22px;
-      width: 218px;
-      margin-top: 21px;
-    }
-  }
-
-  @media only screen and (min-width: 993px) {
-    .word .char {
-      width: 115px;
-      height: 136px;
-      font-size: 46px;
-    }
-
-    .letter {
-      width: 75px;
-      height: 90px;
-      font-size: 40px;
-    }
-
-    #backspace {
-      width: 116px;
-    }
-
-    #backspace img {
-      width: 42%;
-    }
-
-    .info {
-      font-size: 32px;
-    }
-
-    .words-container {
-      position: relative;
-      width: 622px;
-    }
-
-    .logo {
-      left: calc((622px - 85px) / 2);
-    }
-
-    .keyboard {
-      font-size: 24px;
-      margin-top: 46px;
-      height: 286px;
-    }
-
-    .result-icon {
-      font-size: 136px;
-      line-height: 136px;
-    }
-
-    #it-was-word {
-      font-size: 28px;
-    }
-
-    #start-again {
-      height: 50px;
-      font-size: 24px;
-      width: 214px;
-      margin-top: 21px;
-    }
+  #start-again {
+    height: 24px;
+    font-size: 14px;
+    width: 144px;
+    margin-top: 8px;
   }
 }
